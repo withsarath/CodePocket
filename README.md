@@ -33,9 +33,9 @@ Open `http://localhost:5173` in your browser.
 
 
 ## Future improvements
-
 - Backend + login so snippets sync across devices
 - Drag-and-drop reordering of snippets
 - Unit tests for custom hooks and utilities
 
 ## Live demo
+Demo: https://codepocket-vert.vercel.app/
