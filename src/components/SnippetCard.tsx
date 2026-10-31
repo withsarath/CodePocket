@@ -3,6 +3,7 @@ import type { Snippet } from '../types';
 import { highlightCode } from '../utils/syntaxHighlighter';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { CODE_THEMES, type CodeThemeId } from '../types/themes';
+import { LANG_COLORS } from '../constants/languages';
 
 interface SnippetCardProps {
   snippet: Snippet;
@@ -13,23 +14,6 @@ interface SnippetCardProps {
   onSelectTheme: (theme: CodeThemeId) => void;
 }
 
-const LANG_COLORS: Record<string, string> = {
-  typescript: '#38bdf8',
-  javascript: '#facc15',
-  python: '#60a5fa',
-  sql: '#2dd4bf',
-  bash: '#4ade80',
-  css: '#c084fc',
-  html: '#fb923c',
-  yaml: '#f43f5e',
-  rust: '#fb923c',
-  go: '#38bdf8',
-  java: '#fbbf24',
-  csharp: '#34d399',
-  ruby: '#f43f5e',
-  php: '#a78bfa',
-};
-
 export const SnippetCard = ({
   snippet,
   codeTheme,
@@ -38,13 +22,15 @@ export const SnippetCard = ({
   onDelete,
   onSelectTheme,
 }: SnippetCardProps) => {
+  const COPY_STATE_DURATION_MS = 2000;
+
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const handleCopy = async () => {
     const ok = await copyTextToClipboard(snippet.code);
     setCopyState(ok ? 'copied' : 'error');
-    setTimeout(() => setCopyState('idle'), 2000);
+    setTimeout(() => setCopyState('idle'), COPY_STATE_DURATION_MS);
   };
 
   // go to the next code theme in the list (and back to the first at the end)
@@ -184,6 +170,7 @@ export const SnippetCard = ({
         </div>
 
         <pre className="snippet-code">
+          {/* Safe here: code comes from the user's own snippets, not external sources */}
           <code dangerouslySetInnerHTML={{ __html: highlightedCode }} />
         </pre>
       </div>

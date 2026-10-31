@@ -8,28 +8,34 @@
 
 ## Features
 
-- Add, edit, and delete snippets
-- Search by title, description, or tags
-- Filter by tag and mark favorites
-- Syntax highlighting with multiple code themes
-- Light/dark mode
-- Saves everything in the browser (localStorage)
+- **Add, edit, and delete** snippets with a clean modal form
+- **Search** by title, description, or tags
+- **Filter** by tag and mark favorites
+- **Syntax highlighting** with multiple code themes (highlight.js)
+- **Light/dark mode** with auto-switching code themes
+- **Export/Import** snippets as JSON files
+- **Persistent storage** using browser localStorage
 
 ## Tech stack
 
-React, TypeScript, Vite, highlight.js
+React 19, TypeScript, Vite, Tailwind CSS, highlight.js
 
-## Run it locally
+## How to Run
 
-    git clone https://github.com/withsarath/CodePocket
-    cd CodePocket
-    pnpm install
-    pnpm dev
+```bash
+git clone https://github.com/withsarath/CodePocket
+cd CodePocket
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173` in your browser.
 
 
 ## Future improvements
 
-- Export/import snippets as JSON
 - Backend + login so snippets sync across devices
+- Drag-and-drop reordering of snippets
+- Unit tests for custom hooks and utilities
 
 ## Live demo

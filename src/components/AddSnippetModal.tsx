@@ -1,29 +1,12 @@
 import { useState, useEffect } from 'react';
 import type { Snippet } from '../types';
+import { LANGUAGES } from '../constants/languages';
 
 export interface AddSnippetModalProps {
   onClose: () => void;
   onSave: (snippet: Snippet) => void;
   editingSnippet?: Snippet | null;
 }
-
-const LANGUAGES = [
-  'typescript',
-  'javascript',
-  'python',
-  'sql',
-  'bash',
-  'css',
-  'html',
-  'yaml',
-  'rust',
-  'go',
-  'java',
-  'csharp',
-  'ruby',
-  'php',
-  'other',
-];
 
 export const AddSnippetModal = ({
   onClose,

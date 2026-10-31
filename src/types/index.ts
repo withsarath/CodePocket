@@ -9,3 +9,9 @@ export interface Snippet {
   createdAt: number;
   updatedAt?: number;
 }
+
+export interface ToastMessage {
+  type: 'success' | 'error';
+  title: string;
+  message: string;
+}

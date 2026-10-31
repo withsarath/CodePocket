@@ -13,7 +13,7 @@ import { CodeThemeSelector } from './components/CodeThemeSelector';
 import { ThemeToggle, type AppThemeMode } from './components/ThemeToggle';
 import { Toast } from './components/Toast';
 
-import type { Snippet } from './types';
+import type { Snippet, ToastMessage } from './types';
 import type { CodeThemeId } from './types/themes';
 
 export default function App() {
@@ -38,18 +38,16 @@ export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSnippet, setEditingSnippet] = useState<Snippet | null>(null);
 
-  const [toast, setToast] = useState<{
-    type: 'success' | 'error';
-    title: string;
-    message: string;
-  } | null>(null);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // hide the toast after 4.5 seconds
+  const TOAST_DURATION_MS = 4500;
+
+  // hide the toast after TOAST_DURATION_MS
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 4500);
+    const timer = setTimeout(() => setToast(null), TOAST_DURATION_MS);
     return () => clearTimeout(timer);
   }, [toast]);
 
@@ -99,6 +97,7 @@ export default function App() {
   const handleToggleAppTheme = () => {
     const next = appTheme === 'dark' ? 'light' : 'dark';
     setAppTheme(next);
+    // Auto-switch code theme so it's readable in the new app theme
     if (next === 'light' && codeTheme === 'tokyo-night') setCodeTheme('github-light');
     else if (next === 'dark' && codeTheme === 'github-light') setCodeTheme('tokyo-night');
   };
